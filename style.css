@@ -1,0 +1,466 @@
+* {
+  box-sizing: border-box;
+  scrollbar-width:none;
+  /* scrollbar-height:none; */
+}
+:root {
+  --ivory: #f8f1df;
+  --gold: #b38a45;
+  --dark: #80602d;
+  --ink: #443523;
+  --muted: #79684f;
+  --white: #fffdf7;
+}
+body {
+  margin: 0;
+  background: var(--ivory);
+  color: var(--ink);
+  font-family: Montserrat, sans-serif;
+  
+}
+body.locked {
+  overflow: hidden;
+}
+.frame {
+  position: fixed;
+  inset: 9px;
+  border: 1px solid #b38a4580;
+  z-index: 30;
+  pointer-events: none;
+}
+.envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background: radial-gradient(#fffdf7, #f8f1df 65%, #ead9b8);
+  transition:
+    opacity 0.9s,
+    visibility 0.9s;
+}
+.envelope-screen:before,
+.envelope-screen:after {
+  content: "❧";
+  position: absolute;
+  top: 13%;
+  font: 130px Georgia;
+  color: #b38a4530;
+}
+.envelope-screen:before {
+  left: 4%;
+}
+.envelope-screen:after {
+  right: 4%;
+  transform: scaleX(-1);
+}
+.envelope-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--dark);
+  font-weight: 600;
+}
+.intro {
+  font:
+    italic 20px "Cormorant Garamond",
+    serif;
+  color: var(--muted);
+}
+.envelope {
+  position: relative;
+  width: min(82vw, 390px);
+  height: 245px;
+  margin: 20px;
+  filter: drop-shadow(0 18px 18px #53391629);
+}
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #d8bd86;
+  border: 1px solid var(--gold);
+}
+.letter {
+  position: absolute;
+  z-index: 1;
+  inset: 7% 7%;
+  background: #fffaf0;
+  border: 1px solid #d4b778;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--dark);
+  transition: transform 1s 0.3s;
+}
+.letter b {
+  font: 30px "Cormorant Garamond";
+  margin: 8px;
+}
+.letter i {
+  color: #a34d42;
+  font-size: 13px;
+}
+.letter strong {
+  font: 36px "Great Vibes";
+  font-weight: 400;
+}
+.letter small {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(145deg, #ead6a9, #c9a768);
+  clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+}
+.flap {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: #e7d1a4;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  transform-origin: top;
+  transition: transform 0.9s;
+}
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  width: 49px;
+  height: 49px;
+  display: grid;
+  place-items: center;
+  background: #8c3830;
+  color: #f9e9c6;
+  border: 2px solid #d7aa67;
+  font: 14px Georgia;
+}
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+}
+.envelope.open .seal {
+  opacity: 0;
+}
+.envelope.open .letter {
+  transform: translateY(-100px);
+}
+.envelope-screen h1 {
+  font: 40px "Cormorant Garamond";
+  color: var(--dark);
+  margin: 10px;
+}
+.hint {
+  font: italic 17px "Cormorant Garamond";
+  color: var(--muted);
+}
+button,
+.gold-button {
+  cursor: pointer;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: white;
+  padding: 14px 24px;
+  text-decoration: none;
+  font: 10px Montserrat;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.bottom {
+  position: absolute;
+  bottom: 25px;
+  color: var(--dark);
+  letter-spacing: 3px;
+  font-size: 8px;
+}
+.topbar {
+  height: 75px;
+  position: sticky;
+  top: 0;
+  z-index: 9;
+  background: #f8f1dff5;
+  border-bottom: 1px solid #b38a4540;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8%;
+}
+.logo {
+  font: 25px "Cormorant Garamond";
+  color: var(--dark);
+  text-decoration: none;
+}
+.logo i {
+  color: #a34d42;
+  font-size: 14px;
+}
+nav {
+  display: flex;
+  gap: 30px;
+}
+nav a {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--ink);
+}
+.music {
+  background: none;
+  color: var(--dark);
+  padding: 9px 12px;
+}
+.music span {
+  font-size: 9px;
+}
+.menu {
+  display: none;
+  background: none;
+  color: var(--dark);
+  padding: 5px;
+}
+.hero {
+  min-height: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  text-align: center;
+  background: radial-gradient(#fffdf7, #f8f1df 65%, #efe2c6);
+}
+.names {
+  font: clamp(65px, 10vw, 110px) "Great Vibes";
+  font-weight: 400;
+  color: var(--dark);
+  margin: 10px;
+}
+.names span {
+  font: italic 35px "Cormorant Garamond";
+  color: #9b5446;
+}
+.ornament {
+  color: var(--gold);
+}
+.hero-copy {
+  font: 24px/1.5 "Cormorant Garamond";
+  color: var(--muted);
+}
+.date {
+  font-size: 20px;
+  letter-spacing: 3px;
+  color: var(--dark);
+  margin: 25px;
+}
+.countdown,
+.section {
+  text-align: center;
+  padding: 80px 8%;
+}
+.countdown {
+  background: var(--white);
+}
+h2 {
+  font: 500 clamp(36px, 5vw, 54px) "Cormorant Garamond";
+  color: var(--dark);
+  margin: 12px;
+}
+h2 em {
+  color: #9b5446;
+}
+.countdown div {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 30px;
+}
+.countdown b {
+  font: 42px "Cormorant Garamond";
+  color: var(--dark);
+}
+.countdown span {
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-right: 15px;
+}
+.copy {
+  max-width: 650px;
+  margin: 25px auto;
+  color: var(--muted);
+  font: 21px/1.6 "Cormorant Garamond";
+}
+.couple {
+  font: 26px "Cormorant Garamond";
+  color: var(--dark);
+}
+.couple i {
+  color: #a34d42;
+  font-size: 16px;
+  margin: 0 12px;
+}
+.events {
+  background: #f0e6d1;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+.cards article {
+  padding: 32px 22px;
+  background: var(--white);
+  border: 1px solid #b38a4555;
+}
+.cards .featured {
+  border-color: var(--gold);
+  transform: translateY(-9px);
+  background: #fbf5e8;
+}
+.cards article > b {
+  font-size: 30px;
+  color: var(--gold);
+}
+.cards small {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--dark);
+  margin-top: 18px;
+}
+.cards h3,
+.venue h3 {
+  font: 600 29px "Cormorant Garamond";
+  margin: 12px;
+  color: var(--ink);
+}
+.cards p,
+.venue p {
+  font: 18px/1.5 "Cormorant Garamond";
+  color: var(--muted);
+}
+.cards strong {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--dark);
+}
+.venue {
+  max-width: 620px;
+  margin: 35px auto;
+  padding: 40px 20px;
+  border: 1px solid var(--gold);
+  background: #fffdf7;
+}
+.venue h3 {
+  font-size: 38px;
+  color: var(--dark);
+}
+form {
+  max-width: 430px;
+  margin: 30px auto;
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--dark);
+  text-transform: uppercase;
+}
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 14px;
+  border: 1px solid #d7c49e;
+  background: #fffdf8;
+  font: 13px Montserrat;
+  color: var(--ink);
+}
+form button {
+  width: 100%;
+}
+.note {
+  text-align: center;
+  font-size: 10px;
+  color: var(--muted);
+}
+footer {
+  text-align: center;
+  padding: 45px;
+  background: #e9dcc0;
+  color: var(--dark);
+}
+footer p {
+  font: italic 20px "Cormorant Garamond";
+}
+footer small {
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+@media (max-width: 760px) {
+  .topbar {
+    height: 65px;
+    padding: 0 6%;
+  }
+  .menu {
+    display: inline-block;
+  }
+  nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    right: 0;
+    padding: 22px;
+    background: var(--ivory);
+    flex-direction: column;
+    align-items: center;
+  }
+  nav.open {
+    display: flex;
+  }
+  .music span {
+    display: none;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+    max-width: 430px;
+  }
+  .cards .featured {
+    transform: none;
+  }
+  .section,
+  .countdown {
+    padding: 70px 7%;
+  }
+  .envelope-screen:before {
+    left: -45px;
+    font-size: 90px;
+  }
+  .envelope-screen:after {
+    right: -45px;
+    font-size: 90px;
+  }
+  .envelope-screen h1 {
+    font-size: 34px;
+  }
+}
