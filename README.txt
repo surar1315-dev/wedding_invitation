@@ -17,9 +17,3 @@ Before publishing:
    India example: 919876543210.
 4. Add a licensed MP3 named wedding-music.mp3 beside index.html. No music file is included.
 5. Update the Google Maps link to the actual venue.
-
-WhatsApp RSVP opens a prefilled chat; guests must press Send. This static site does not save responses in a database.
-
-Free hosting:
-Extract the ZIP and upload the folder at https://app.netlify.com/drop.
-Share the public URL Netlify gives you.
